@@ -133,6 +133,9 @@ end
 Unit.world_position = Unit.local_position
 
 local ScriptUnit = {}
+function ScriptUnit.has_extension(u, system)
+	return ScriptUnit.extension(u, system)
+end
 function ScriptUnit.extension(u, system)
 	local rec = unit_registry[u]
 	if not rec then return nil end

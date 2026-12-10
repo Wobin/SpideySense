@@ -12,6 +12,15 @@ local GOLDEN = {
 	-- specials / elites by sound alone
 	{ "wwise/events/minions/play_minion_poxwalker_bomber_foley", nil, { "burster" } },
 	{ "wwise/events/minions/play_enemy_combat_poxwalker_bomber_a", nil, { "burster" } },
+	{ "wwise/events/minions/play_minion_poxwalker_bomber_footstep_boots_heavy", "chaos_poxwalker_bomber", { "burster" } },
+	{ "wwise/events/minions/play_minion_poxwalker_bomber_footstep_boots_heavy", "chaos_poxwalker_spewer", { "spewer" } },
+	{ "wwise/events/minions/play_minion_poxwalker_bomber_body_impact", "chaos_poxwalker_bomber", { "burster" } },
+	{ "wwise/events/minions/play_minion_poxwalker_bomber_body_impact", "chaos_poxwalker_spewer", { "spewer" } },
+	{ "wwise/events/minions/play_poxwalker_spewer_foley", nil, { "spewer" } },
+	{ "wwise/events/minions/play_enemy_poxwalker_spewer_vce_idle", nil, { "spewer" } },
+	{ "wwise/events/minions/play_enemy_poxwalker_spewer_vce_pre_vomit", nil, { "spewer" } },
+	{ "wwise/events/minions/play_poxwalker_spewer_puke_stinger", nil, {} },
+	{ "wwise/events/minions/play_poxwalker_spewer_spawn_stinger", nil, {} },
 	{ "wwise/events/minions/play_enemy_chaos_hound_foley", nil, { "hound" } },
 	-- all three hound variants must produce the indicator (2026-07-18): vanilla, armoured
 	-- (footsteps/bark use a renamed play_chaos_hound_armoured_* stem), and pack/mutator.
@@ -68,7 +77,7 @@ return function()
 	t.suite("hook_monster sound matcher (golden)")
 
 	local ALL_ENEMIES = {
-		"burster", "barrel", "beast_of_nurgle", "crusher", "chaos_spawn", "daemonhost",
+		"burster", "spewer", "barrel", "beast_of_nurgle", "crusher", "chaos_spawn", "daemonhost",
 		"flamer", "grenadier", "hound", "mauler", "mutant", "plague_ogryn", "plasma_gunner",
 		"rager", "sniper", "trapper", "toxbomber", "melee_backstab", "ranged_backstab",
 	}

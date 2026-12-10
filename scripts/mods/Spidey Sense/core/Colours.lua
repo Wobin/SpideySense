@@ -1,6 +1,7 @@
 
 return {
     burster         = { front = "burly_wood",               back = "citadel_averland_sunset", arrow = "burly_wood"                },
+    spewer          = { front = "citadel_bieltan_green",    back = "citadel_dorn_yellow",     arrow = "citadel_bieltan_green"     },
     barrel          = { front = "cheeseburger",             back = "citadel_balthasar_gold",  arrow = "cheeseburger"              },
     beast_of_nurgle = { front = "citadel_dorn_yellow",      back = "citadel_balthasar_gold",  arrow = "citadel_dorn_yellow"       },
     crusher         = { front = "sienna",                   back = "ui_red_medium",           arrow = "sienna"                    },

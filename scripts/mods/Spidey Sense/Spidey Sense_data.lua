@@ -149,7 +149,8 @@ local enemy_blocks = {}
 local warning_blocks = {}
 
 table.insert(enemy_blocks, create_option_set("burster", "burly_wood", "citadel_averland_sunset"))
-table.insert(enemy_blocks, create_option_set("barrel", "cheeseburger", "citadel_balthasar_gold"))
+table.insert(enemy_blocks, create_option_set("spewer", "citadel_bieltan_green", "citadel_dorn_yellow"))
+table.insert(enemy_blocks, create_option_set("barrel","cheeseburger", "citadel_balthasar_gold"))
 table.insert(enemy_blocks, create_option_set("beast_of_nurgle", "citadel_dorn_yellow", "citadel_balthasar_gold"))
 table.insert(enemy_blocks, create_option_set("crusher", "sienna", "ui_red_medium"))
 table.insert(enemy_blocks, create_option_set("chaos_spawn", "cheeseburger", "ui_red_medium"))

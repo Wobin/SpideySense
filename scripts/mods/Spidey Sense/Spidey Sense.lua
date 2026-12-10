@@ -1,7 +1,7 @@
 --[[
 Title: Spidey Sense
 Author: Wobin
-Date: 24/08/2026
+Date: 10/12/2026
 Repository: https://github.com/Wobin/SpideySense
 --]]
 
@@ -42,6 +42,7 @@ local indicate_warning = mod.ui.indicate_warning
 local active_enemies = {}
 local function update_active_enemies()
   active_enemies.burster = mod:get("burster_active")
+  active_enemies.spewer = mod:get("spewer_active")
   active_enemies.barrel = mod:get("barrel_active")
   active_enemies.beast_of_nurgle = mod:get("beast_of_nurgle_active")
   active_enemies.crusher = mod:get("crusher_active")
@@ -153,18 +154,27 @@ mod.hook_monster = function(sound_name, unit_or_position, check_unit)
   end
   
 	local breed_name = ""
-	if (sound_name:match("footstep") or sound_name:match("heavy_run"))
+	if (sound_name:match("footstep") or sound_name:match("heavy_run") or sound_name:match("poxwalker_bomber"))
 		and get_userdata_type(unit_or_position) == "Unit"
 	then
-		local unit_data_extension = ScriptUnit.extension(unit_or_position, "unit_data_system")
+		local unit_data_extension = ScriptUnit.has_extension(unit_or_position, "unit_data_system")
 		local breed = unit_data_extension and unit_data_extension:breed()
 		breed_name = breed and breed.name or ""
 	end
 
-	if active_enemies.burster
-		and (sound_name:match("wwise/events/minions/play_minion_poxwalker_bomber")
-			or sound_name:match("wwise/events/minions/play_enemy_combat_poxwalker_bomber"))
+	local is_spewer = breed_name:match("poxwalker_spewer") ~= nil
+	local is_bomber_sound = sound_name:match("wwise/events/minions/play_minion_poxwalker_bomber")
+		or sound_name:match("wwise/events/minions/play_enemy_combat_poxwalker_bomber")
+
+	if active_enemies.burster and is_bomber_sound and not is_spewer
 	then create_indicator(unit_or_position, "burster") end
+
+	if active_enemies.spewer
+		and ((is_spewer and is_bomber_sound)
+			or ((sound_name:match("wwise/events/minions/play_poxwalker_spewer")
+				or sound_name:match("wwise/events/minions/play_enemy_poxwalker_spewer"))
+				and not sound_name:match("stinger")))
+	then create_indicator(unit_or_position, "spewer") end
   
 	if active_enemies.hound
 		and (sound_name:match("wwise/events/minions/play_enemy_chaos_hound")

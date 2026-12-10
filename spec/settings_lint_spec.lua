@@ -10,7 +10,7 @@ local t = require("spec.runner")
 -- a setting the code still reads but whose widget was deleted.
 
 local ENEMIES = {
-	"burster", "barrel", "beast_of_nurgle", "crusher", "chaos_spawn", "daemonhost",
+	"burster", "spewer", "barrel", "beast_of_nurgle", "crusher", "chaos_spawn", "daemonhost",
 	"flamer", "grenadier", "hound", "mauler", "mutant", "plague_ogryn", "plasma_gunner",
 	"rager", "sniper", "trapper", "toxbomber", "melee_backstab", "ranged_backstab",
 }

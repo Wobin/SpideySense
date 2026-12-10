@@ -137,6 +137,12 @@ local localizations = {
         ru = "Взрывун",
         ["zh-tw"] = "瘟疫爆者",
     },
+    spewer_colour = {
+        en = Localize("loc_breed_display_name_poxwalker_spewer"),
+    },
+    spewer_name = {
+        en = Localize("loc_breed_display_name_poxwalker_spewer"),
+    },
     flamer_colour = {
         en = "Colour for Flamer warning",
         ["zh-cn"] = "火焰兵警告颜色",
@@ -685,6 +691,7 @@ addLocalisation(localizations, "ranged_backstab")
 addLocalisation(localizations, "barrel")
 addLocalisation(localizations, "beast_of_nurgle")
 addLocalisation(localizations, "burster")
+addLocalisation(localizations, "spewer")
 addLocalisation(localizations, "crusher")
 addLocalisation(localizations, "chaos_spawn")
 addLocalisation(localizations, "daemonhost")
